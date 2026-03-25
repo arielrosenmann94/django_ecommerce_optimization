@@ -2,6 +2,21 @@
 
 **SlowMart** es un proyecto Django de e-commerce completo, diseñado intencionalmente con múltiples problemas de rendimiento a nivel de consultas SQL, uso de memoria y renderizado de templates. Su objetivo es servir como entorno de práctica para que estudiantes aprendan y apliquen técnicas de optimización en Django.
 
+> [!CAUTION]
+> ## ⛔ Atención Estudiantes — No leer `resolucion_profesor.md`
+>
+> Este repositorio incluye el archivo **`resolucion_profesor.md`** que contiene las **resoluciones completas** de todos los problemas de rendimiento del proyecto. **No lo lean.**
+>
+> El objetivo de este ejercicio es que ustedes exploren, diagnostiquen y resuelvan los problemas por su cuenta para **fomentar el aprendizaje real**.
+>
+> **Se recomienda eliminar este archivo de su copia local** antes de comenzar a trabajar:
+>
+> ```bash
+> rm resolucion_profesor.md
+> ```
+>
+> 🤖 **Importante si usan editores con IA integrada** (Cursor, Copilot, Windsurf, etc.): eliminen el archivo **antes** de empezar, ya que estas herramientas podrían leer su contenido y revelarles las respuestas automáticamente, arruinando el ejercicio.
+
 ## 🏗️ Arquitectura
 
 El proyecto sigue una arquitectura profesional multi-app:
