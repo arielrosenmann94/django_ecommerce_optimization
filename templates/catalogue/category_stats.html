@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Categorías{% endblock %}
+{% block content %}
+<h2>Estadísticas por Categoría</h2>
+<div class="table-container">
+    <table>
+        <thead>
+            <tr><th>Categoría</th><th>Productos</th><th>Stock Total</th><th>Precio Promedio</th></tr>
+        </thead>
+        <tbody>
+            {% for item in stats %}
+            <tr>
+                <td>{{ item.category.name }}</td>
+                <td>{{ item.product_count }}</td>
+                <td>{{ item.total_stock }}</td>
+                <td>${{ item.avg_price }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

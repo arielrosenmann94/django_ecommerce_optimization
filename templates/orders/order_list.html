@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Pedidos{% endblock %}
+{% block content %}
+<h2>Últimos Pedidos</h2>
+<div class="table-container">
+    <table>
+        <thead>
+            <tr><th>ID</th><th>Cliente</th><th>Estado</th><th>Monto</th><th>Items</th><th>Acciones</th></tr>
+        </thead>
+        <tbody>
+            {% for item in orders %}
+            <tr>
+                <td>#{{ item.order.id }}</td>
+                <td>{{ item.customer_name }}</td>
+                <td><span class="badge">{{ item.order.status }}</span></td>
+                <td>${{ item.order.total_amount }}</td>
+                <td>{{ item.item_count }}</td>
+                <td><a href="{% url 'orders:order_detail' item.order.id %}">Ver</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

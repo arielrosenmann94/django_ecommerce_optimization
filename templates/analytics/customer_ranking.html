@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Ranking de Clientes{% endblock %}
+{% block content %}
+<h2>Top 100 Clientes por Gasto</h2>
+<div class="table-container">
+    <table>
+        <thead>
+            <tr><th>#</th><th>Nombre</th><th>Email</th><th>Ciudad</th><th>Pedidos</th><th>Total Gastado</th></tr>
+        </thead>
+        <tbody>
+            {% for item in ranking %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ item.name }}</td>
+                <td>{{ item.email }}</td>
+                <td>{{ item.city }}</td>
+                <td>{{ item.order_count }}</td>
+                <td>${{ item.total_spent }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

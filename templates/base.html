@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SlowMart{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+    <div class="layout-container">
+        <nav class="top-navbar">
+            <h1>🐌 SlowMart</h1>
+            <div class="nav-links">
+                <a href="{% url 'catalogue:product_list' %}">Productos</a>
+                <a href="{% url 'catalogue:product_search' %}">Buscar</a>
+                <a href="{% url 'catalogue:category_stats' %}">Categorías</a>
+                <a href="{% url 'orders:order_list' %}">Pedidos</a>
+                <a href="{% url 'orders:checkout' %}">Checkout</a>
+                <a href="{% url 'analytics:dashboard' %}">Dashboard</a>
+                <a href="{% url 'analytics:customer_ranking' %}">Clientes</a>
+            </div>
+        </nav>
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<h2>Simulación de Checkout</h2>
+<div class="dashboard-stats">
+    <div class="stat-card">
+        <div>En Stock</div>
+        <div class="stat-value">{{ in_stock_count }}</div>
+    </div>
+    <div class="stat-card" style="background-color:#e74c3c;">
+        <div>Sin Stock</div>
+        <div class="stat-value">{{ out_of_stock_count }}</div>
+    </div>
+</div>
+<h3>Muestra de Productos en Stock</h3>
+<div class="grid-container">
+    {% for item in in_stock_sample %}
+    <div class="card">
+        <div class="card-title">{{ item.name }}</div>
+        <div class="card-subtitle">{{ item.category }}</div>
+        <div>Stock: {{ item.stock }}</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

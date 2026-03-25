@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Buscar Productos{% endblock %}
+{% block content %}
+<h2>Buscar Productos</h2>
+<form method="get" action="{% url 'catalogue:product_search' %}">
+    <input type="text" name="q" value="{{ query }}" placeholder="Buscar..." class="search-input">
+    <button type="submit" class="btn">Buscar</button>
+</form>
+{% if results %}
+<p>{{ results|length }} resultados encontrados</p>
+<div class="grid-container">
+    {% for item in results %}
+    <div class="card">
+        <div class="card-title">{{ item.name }}</div>
+        <div class="card-subtitle">{{ item.category }}</div>
+        <p>{{ item.description }}</p>
+        <div class="card-price">${{ item.price }}</div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

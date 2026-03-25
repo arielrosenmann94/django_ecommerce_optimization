@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} - SlowMart{% endblock %}
+{% block content %}
+<h2>{{ product.name }}</h2>
+<div class="card" style="max-width:800px;">
+    <div class="card-subtitle">{{ category.name }} · {{ brand.name }}</div>
+    <div class="card-price">${{ product.price }}</div>
+    <p>{{ product.description }}</p>
+    <p>Stock: {{ product.stock }} | SKU: {{ product.sku }}</p>
+    <p>Promedio: <span class="badge">{{ avg_rating }} ⭐</span></p>
+</div>
+<h3>Reseñas ({{ reviews|length }})</h3>
+<div class="grid-container">
+    {% for review in reviews %}
+    <div class="card">
+        <div class="card-title">{{ review.rating }} ⭐ - {{ review.title }}</div>
+        <p>{{ review.comment }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

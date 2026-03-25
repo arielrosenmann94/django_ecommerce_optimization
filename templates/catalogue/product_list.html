@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Productos - SlowMart{% endblock %}
+{% block content %}
+<h2>Catálogo de Productos</h2>
+<p>Mostrando todos los productos. La carga será extremadamente lenta.</p>
+<div class="grid-container">
+    {% for item in products %}
+        {% include 'catalogue/partials/product_card.html' with product=item.product category_name=item.category_name brand_name=item.brand_name review_count=item.review_count avg_rating=item.avg_rating %}
+    {% endfor %}
+</div>
+{% endblock %}

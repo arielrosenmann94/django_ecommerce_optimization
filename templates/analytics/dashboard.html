@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2>Dashboard de Analytics</h2>
+<div class="dashboard-stats">
+    <div class="stat-card">
+        <div>Ventas Totales</div>
+        <div class="stat-value">${{ total_revenue }}</div>
+    </div>
+    <div class="stat-card">
+        <div>Pedidos</div>
+        <div class="stat-value">{{ total_orders }}</div>
+    </div>
+    <div class="stat-card">
+        <div>Items Vendidos</div>
+        <div class="stat-value">{{ total_items_sold }}</div>
+    </div>
+</div>
+<h3>Métodos de Pago</h3>
+<div class="dashboard-stats">
+    {% for method, count in payment_methods.items %}
+    <div class="stat-card" style="background-color:#8e44ad;">
+        <div>{{ method }}</div>
+        <div class="stat-value">{{ count }}</div>
+    </div>
+    {% endfor %}
+</div>
+<h3>Últimos 50 Pedidos</h3>
+<div class="table-container">
+    <table>
+        <thead>
+            <tr><th>ID</th><th>Cliente</th><th>Monto</th><th>Estado</th></tr>
+        </thead>
+        <tbody>
+            {% for order in recent_orders %}
+            <tr>
+                <td>#{{ order.id }}</td>
+                <!-- BUG in template: N+1 access to customer -->
+                <td>{{ order.customer.first_name }} {{ order.customer.last_name }}</td>
+                <td>${{ order.total_amount }}</td>
+                <td><span class="badge">{{ order.status }}</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
