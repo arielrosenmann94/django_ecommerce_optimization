@@ -1,10 +1,11 @@
 # 🐌 SlowMart - E-Commerce con Problemas de Rendimiento
 
-> 📚 **Nota para reclutadores y visitantes:** Este repositorio es un **ejercicio práctico diseñado por un profesor** como parte de un programa de formación intensivo en **Python y Django de más de 400 horas**. Los problemas de rendimiento que contiene son **intencionales** y tienen fines pedagógicos — el objetivo es que los estudiantes diagnostiquen, analicen y resuelvan cada uno aplicando buenas prácticas de ingeniería de software. No es un proyecto con errores: es una herramienta de enseñanza.
+> 📚 **Nota para reclutadores y visitantes:** Este repositorio es un **ejercicio práctico diseñado por mi** como parte de un programa de formación intensivo en **Python y Django de más de 400 horas**. Los problemas de rendimiento que contiene son **intencionales** y tienen fines pedagógicos — el objetivo es que los estudiantes diagnostiquen, analicen y resuelvan cada uno aplicando buenas prácticas de ingeniería de software. No es un proyecto con errores: es una herramienta de enseñanza.
 
 **SlowMart** es un e-commerce completo construido con Django, que simula un entorno de producción real con más de 2 millones de registros. El proyecto incluye deliberadamente múltiples problemas de rendimiento a nivel de consultas SQL, uso de memoria y renderizado de templates, para que los estudiantes practiquen técnicas de optimización en un escenario realista y desafiante.
 
 > [!CAUTION]
+>
 > ## ⛔ Atención Estudiantes — No leer `resolucion_profesor.md`
 >
 > Este repositorio incluye el archivo **`resolucion_profesor.md`** que contiene las **resoluciones completas** de todos los problemas de rendimiento del proyecto. **No lo lean.**
@@ -131,18 +132,18 @@ python manage.py seed_world_class
 
 #### ¿Cuántos datos genera?
 
-| Entidad | Modelo Django | Cantidad | Descripción |
-|---|---|---|---|
-| Categorías | `Category` | 100 | Categorías de productos |
-| Marcas | `Brand` | 150 | Marcas/fabricantes |
-| Productos | `Product` | 50.000 | Productos con precio, stock y descripción |
-| Usuarios | `CustomUser` | 100.000 | Cuentas de usuario (clientes) |
-| Perfiles | `CustomerProfile` | 100.000 | Perfil con ciudad, dirección y puntos |
-| Pedidos | `Order` | 500.000 | Pedidos con estado y dirección de envío |
-| Items de Pedido | `OrderItem` | ~1.500.000 | De 1 a 4 items por pedido (aleatorio) |
-| Transacciones | `Transaction` | 500.000 | Pagos con método y estado |
-| Reseñas | `ProductReview` | 100.000 | Reseñas con rating de 1 a 5 estrellas |
-| **TOTAL** | | **~2.350.000** | |
+| Entidad         | Modelo Django     | Cantidad       | Descripción                               |
+| --------------- | ----------------- | -------------- | ----------------------------------------- |
+| Categorías      | `Category`        | 100            | Categorías de productos                   |
+| Marcas          | `Brand`           | 150            | Marcas/fabricantes                        |
+| Productos       | `Product`         | 50.000         | Productos con precio, stock y descripción |
+| Usuarios        | `CustomUser`      | 100.000        | Cuentas de usuario (clientes)             |
+| Perfiles        | `CustomerProfile` | 100.000        | Perfil con ciudad, dirección y puntos     |
+| Pedidos         | `Order`           | 500.000        | Pedidos con estado y dirección de envío   |
+| Items de Pedido | `OrderItem`       | ~1.500.000     | De 1 a 4 items por pedido (aleatorio)     |
+| Transacciones   | `Transaction`     | 500.000        | Pagos con método y estado                 |
+| Reseñas         | `ProductReview`   | 100.000        | Reseñas con rating de 1 a 5 estrellas     |
+| **TOTAL**       |                   | **~2.350.000** |                                           |
 
 #### ¿Qué debería ver en la terminal?
 
@@ -183,23 +184,25 @@ Abre tu navegador en `http://127.0.0.1:8000/`
 ## 🔍 Herramientas para diagnosticar
 
 ### Django Debug Toolbar
+
 Ya viene instalado y configurado. Verás un panel a la derecha de cada página que muestra:
+
 - **Cantidad de queries SQL** ejecutadas
 - **Tiempo de cada query**
 - **Queries duplicadas**
 
 ### Páginas disponibles
 
-| URL | Vista | Descripción |
-|---|---|---|
-| `/` | Catálogo | Listado de todos los productos |
-| `/search/?q=texto` | Búsqueda | Buscar productos por nombre |
-| `/categories/` | Categorías | Estadísticas por categoría |
-| `/orders/` | Pedidos | Últimos 200 pedidos |
-| `/orders/<id>/` | Detalle | Detalle de un pedido específico |
-| `/orders/checkout/` | Checkout | Simulación de verificación de stock |
-| `/analytics/` | Dashboard | Métricas generales de ventas |
-| `/analytics/customers/` | Clientes | Ranking de clientes por gasto |
+| URL                     | Vista      | Descripción                         |
+| ----------------------- | ---------- | ----------------------------------- |
+| `/`                     | Catálogo   | Listado de todos los productos      |
+| `/search/?q=texto`      | Búsqueda   | Buscar productos por nombre         |
+| `/categories/`          | Categorías | Estadísticas por categoría          |
+| `/orders/`              | Pedidos    | Últimos 200 pedidos                 |
+| `/orders/<id>/`         | Detalle    | Detalle de un pedido específico     |
+| `/orders/checkout/`     | Checkout   | Simulación de verificación de stock |
+| `/analytics/`           | Dashboard  | Métricas generales de ventas        |
+| `/analytics/customers/` | Clientes   | Ranking de clientes por gasto       |
 
 ## 📋 Tu tarea
 
